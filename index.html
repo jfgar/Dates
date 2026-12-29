@@ -214,7 +214,7 @@
         plot.selectAll("rect").data(clean).join("rect").attr("x",0).attr("y",d=>y(d.name)).attr("width",d=>x(d.value)).attr("height",y.bandwidth()).attr("rx",4).attr("fill","#11a6a0");
       }catch(error){container.text("No ha sido posible cargar el conjunto de datos externo. La visualización requiere conexión con la fuente CSV.");}
     }
-    if(window.d3) drawRemoteChart();
+    window.addEventListener("DOMContentLoaded", () => { if(window.d3) drawRemoteChart(); });
   </script>
 </body>
 </html>
