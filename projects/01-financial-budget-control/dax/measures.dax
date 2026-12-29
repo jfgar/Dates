@@ -1,0 +1,70 @@
+// Core measures
+Approved Budget = SUM(FactBudget[BudgetEUR])
+
+Actual Spend = SUM(FactActuals[ActualEUR])
+
+Budget Variance = [Approved Budget] - [Actual Spend]
+
+Budget Utilisation % = DIVIDE([Actual Spend], [Approved Budget])
+
+Variance % = DIVIDE([Budget Variance], [Approved Budget])
+
+Remaining Budget = [Approved Budget] - [Actual Spend]
+
+// Time intelligence (requires marked DimDate and active date relationships)
+Actual Spend YTD = TOTALYTD([Actual Spend], DimDate[Date])
+
+Budget YTD = TOTALYTD([Approved Budget], DimDate[Date])
+
+Actual Spend Previous Month =
+CALCULATE([Actual Spend], DATEADD(DimDate[Date], -1, MONTH))
+
+MoM Spend Change % =
+DIVIDE([Actual Spend] - [Actual Spend Previous Month], [Actual Spend Previous Month])
+
+// Recent run-rate: ratio of actuals to budget across the latest 3 completed months
+Recent 3M Run Rate =
+VAR LastVisibleDate = MAX(DimDate[Date])
+VAR WindowDates =
+    DATESINPERIOD(DimDate[Date], EOMONTH(LastVisibleDate, -1), -3, MONTH)
+RETURN
+    DIVIDE(
+        CALCULATE([Actual Spend], WindowDates),
+        CALCULATE([Approved Budget], WindowDates)
+    )
+
+Baseline EAC =
+VAR ActualToDate = [Actual Spend YTD]
+VAR RemainingApproved = [Approved Budget] - [Budget YTD]
+VAR RunRate = COALESCE([Recent 3M Run Rate], 1)
+RETURN
+    ActualToDate + RemainingApproved * RunRate
+
+Forecast Variance = [Approved Budget] - [Baseline EAC]
+
+Forecast Variance % = DIVIDE([Forecast Variance], [Approved Budget])
+
+// What-if parameter: create a Power BI numeric parameter named
+// "Scenario Adjustment" from -0.20 to 0.20 in 0.01 increments.
+// It creates a table 'Scenario Adjustment' and measure
+// [Scenario Adjustment Value].
+Scenario EAC =
+VAR ActualToDate = [Actual Spend YTD]
+VAR RemainingForecast = [Baseline EAC] - ActualToDate
+VAR Adjustment = SELECTEDVALUE('Scenario Adjustment'[Scenario Adjustment], 0)
+RETURN
+    ActualToDate + RemainingForecast * (1 + Adjustment)
+
+Scenario Variance = [Approved Budget] - [Scenario EAC]
+
+Scenario Variance % = DIVIDE([Scenario Variance], [Approved Budget])
+
+// Suggested status classification
+Budget Status =
+SWITCH(
+    TRUE(),
+    [Budget Utilisation %] >= 1, "Over budget",
+    [Budget Utilisation %] >= 0.9, "High utilisation",
+    [Budget Utilisation %] >= 0.75, "On track",
+    "Low utilisation"
+)
