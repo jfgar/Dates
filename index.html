@@ -1,368 +1,220 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jhon Fredy Garavito | Data Analyst & Research</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
-    <script src="https://d3js.org/d3.v7.min.js"></script>
-    <style>
-        :root {
-            --sidebar-width: 320px;
-            --primary-color: #2c3e50;
-            --accent-color: #27ae60;
-            --glass-bg: rgba(255, 255, 255, 0.7);
-            --glass-border: rgba(255, 255, 255, 0.3);
-            --text-main: #2d3436;
-        }
-
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        html { scroll-behavior: smooth; }
-        
-        body { 
-            font-family: 'Inter', sans-serif; 
-            background: linear-gradient(135deg, #e0eafc 0%, #cfdef3 100%);
-            background-attachment: fixed;
-            display: flex;
-            color: var(--text-main);
-            min-height: 100vh;
-        }
-
-        /* BARRA LATERAL */
-        .sidebar {
-            width: var(--sidebar-width);
-            height: 100vh;
-            background: rgba(44, 62, 80, 0.85);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            color: white;
-            padding: 40px 30px;
-            position: fixed;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-            border-right: 1px solid rgba(255,255,255,0.1);
-            z-index: 100;
-        }
-
-        .profile-img {
-            width: 140px;
-            height: 140px;
-            border-radius: 50%;
-            border: 3px solid rgba(255,255,255,0.2);
-            margin-bottom: 20px;
-            object-fit: cover;
-            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
-        }
-
-        .sidebar h1 { font-size: 1.4em; font-weight: 600; margin-bottom: 10px; }
-        .sidebar .description { font-size: 0.85em; opacity: 0.8; margin-bottom: 30px; font-weight: 300; }
-
-        .nav-menu { width: 100%; list-style: none; }
-        .nav-menu a {
-            color: rgba(255,255,255,0.7);
-            text-decoration: none;
-            font-size: 0.9em;
-            display: block;
-            padding: 12px;
-            border-radius: 12px;
-            transition: 0.3s;
-            margin-bottom: 5px;
-        }
-        .nav-menu a:hover { 
-            background: rgba(255,255,255,0.1); 
-            color: white; 
-            transform: translateX(5px);
-        }
-
-        /* CONTENIDO PRINCIPAL */
-        .main-content {
-            margin-left: var(--sidebar-width);
-            padding: 60px;
-            width: 100%;
-        }
-
-        h2 { 
-            font-weight: 600; 
-            font-size: 1.8em;
-            margin-bottom: 30px; 
-            color: var(--primary-color);
-            letter-spacing: -1px;
-        }
-
-        .project-card { 
-            background: var(--glass-bg); 
-            backdrop-filter: blur(15px);
-            -webkit-backdrop-filter: blur(15px);
-            padding: 40px; 
-            border-radius: 24px; 
-            border: 1px solid var(--glass-border);
-            box-shadow: 0 15px 35px rgba(0,0,0,0.05); 
-            margin-bottom: 40px; 
-            transition: 0.4s;
-        }
-
-        .project-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
-        }
-
-        .tag { 
-            background: rgba(255,255,255,0.5); 
-            padding: 6px 14px; 
-            border-radius: 30px; 
-            font-size: 0.75em; 
-            font-weight: 600; 
-            color: #4b5e71; 
-            margin: 0 8px 8px 0;
-            display: inline-block;
-            border: 1px solid rgba(255,255,255,0.3);
-        }
-        
-        .btn { 
-            display: inline-flex;
-            align-items: center;
-            background: var(--primary-color); 
-            color: white; 
-            padding: 12px 24px; 
-            text-decoration: none; 
-            border-radius: 14px; 
-            font-size: 0.9em;
-            font-weight: 600;
-            transition: 0.3s;
-        }
-
-        .dashboard-wrapper {
-            background: rgba(255,255,255,0.4);
-            border-radius: 18px;
-            overflow: hidden;
-            margin-top: 25px;
-            border: 1px solid rgba(0,0,0,0.05);
-            height: 450px; /* Base height */
-        }
-        
-        .dashboard-wrapper iframe {
-            width: 100%;
-            height: 100%;
-            border: none;
-        }
-
-        .doi-text { 
-            font-weight: 400;
-            color: var(--accent-color); 
-            background: rgba(255,255,255,0.6); 
-            padding: 4px 10px; 
-            border-radius: 8px;
-            font-size: 0.9em;
-            transition: 0.3s;
-        }
-
-        .d3-tooltip {
-            position: absolute;
-            padding: 12px;
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(8px);
-            border: 1px solid rgba(0,0,0,0.1);
-            border-radius: 12px;
-            pointer-events: none;
-            font-size: 0.85rem;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-            opacity: 0;
-            z-index: 9999;
-            color: #2c3e50;
-        }
-
-        /* AJUSTES PARA MÓVIL */
-        @media (max-width: 992px) {
-            body { flex-direction: column; }
-            .sidebar { width: 100%; height: auto; position: relative; padding: 40px 20px; }
-            .main-content { margin-left: 0; padding: 40px 20px; }
-            /* Reducimos altura de gráficas en móvil para evitar scroll infinito */
-            .dashboard-wrapper { height: 300px; }
-            .project-card { padding: 20px; }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portafolio de Jhon Fredy Garavito: BI Analyst y Data Analyst. Análisis de datos, inteligencia de negocio, visualización y gestión económica.">
+  <meta name="keywords" content="BI Analyst, Power BI Analyst, Business Intelligence, Data Analysis, SQL, Python, Excel, Power Query, DAX, España, remote">
+  <meta name="author" content="Jhon Fredy Garavito">
+  <meta property="og:title" content="Jhon Fredy Garavito | BI Analyst & Power BI">
+  <meta property="og:description" content="Análisis de datos e inteligencia de negocio para convertir información en decisiones.">
+  <meta property="og:type" content="website">
+  <title>Jhon Fredy Garavito | BI Analyst & Power BI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://d3js.org/d3.v7.min.js" defer></script>
+  <style>
+    :root{--ink:#17243a;--muted:#607086;--blue:#2457a6;--teal:#11a6a0;--paper:#f4f7fb;--line:#e1e8f0;--white:#fff;--sidebar:285px}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;scroll-padding-top:24px}
+    body{font-family:Inter,system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.65}
+    a{color:var(--blue)}
+    .sidebar{position:fixed;inset:0 auto 0 0;width:var(--sidebar);padding:38px 28px;background:#14243b;color:white;display:flex;flex-direction:column;align-items:center;text-align:center;overflow-y:auto;z-index:5}
+    .profile-img{width:126px;height:126px;border-radius:50%;object-fit:cover;border:3px solid rgba(255,255,255,.25);margin-bottom:20px}
+    .sidebar h1{font-size:1.28rem;line-height:1.3}
+    .role{font-size:.85rem;color:#a9c5e8;margin:9px 0 18px;font-weight:600}
+    .side-copy{font-size:.82rem;color:#d0d9e5;margin-bottom:24px}
+    .nav-menu{list-style:none;width:100%;margin-top:12px}
+    .nav-menu a{display:block;color:#d8e2ef;text-decoration:none;padding:10px 12px;border-radius:9px;font-size:.88rem;text-align:left}
+    .nav-menu a:hover,.nav-menu a:focus{background:rgba(255,255,255,.1);color:white}
+    .side-links{margin-top:auto;padding-top:24px;display:flex;gap:14px;flex-wrap:wrap;justify-content:center;font-size:.82rem}
+    .side-links a{color:#c4d7f0}
+    main{margin-left:var(--sidebar);max-width:1280px;padding:48px clamp(22px,5vw,76px) 70px}
+    section{margin-bottom:58px}
+    .eyebrow{text-transform:uppercase;letter-spacing:2px;color:var(--teal);font-size:.72rem;font-weight:800;margin-bottom:10px}
+    h2{font-size:1.8rem;letter-spacing:-.7px;line-height:1.25;margin-bottom:22px}
+    h3{font-size:1.18rem;line-height:1.4;margin-bottom:10px}
+    p{color:var(--muted)}
+    .hero{background:linear-gradient(125deg,#14243b,#2457a6);color:white;border-radius:22px;padding:clamp(28px,5vw,58px);box-shadow:0 18px 45px rgba(20,36,59,.13)}
+    .hero .eyebrow{color:#75e0d7}
+    .hero h2{font-size:clamp(2rem,4vw,3.2rem);max-width:780px;margin-bottom:16px}
+    .hero p{color:#dce7f5;max-width:760px;font-size:1.04rem}
+    .hero strong{color:white}
+    .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border-radius:10px;padding:11px 18px;font-size:.88rem;font-weight:700;background:var(--teal);color:#082d37}
+    .btn.secondary{background:transparent;border:1px solid rgba(255,255,255,.5);color:white}
+    .section-intro{max-width:780px;margin-top:-10px;margin-bottom:24px}
+    .skills{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}
+    .tag{background:#e8f0fa;color:#294a73;border:1px solid #d5e2f1;border-radius:99px;padding:6px 12px;font-size:.78rem;font-weight:700}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+    .card{background:white;border:1px solid var(--line);border-radius:16px;padding:25px;box-shadow:0 8px 24px rgba(25,48,78,.045);min-width:0}
+    .card p{font-size:.92rem}
+    .project-meta{font-size:.76rem;color:#6b7c91;margin:14px 0 0;font-weight:600}
+    .dashboard-wrapper{height:360px;margin-top:18px;border:1px solid var(--line);border-radius:11px;overflow:hidden;background:#f8fafc}
+    .dashboard-wrapper iframe{width:100%;height:100%;border:0}
+    .project-links{display:flex;gap:15px;flex-wrap:wrap;margin-top:17px;font-size:.86rem;font-weight:700}
+    .project-links a{text-decoration:none}
+    .feature{border-top:3px solid var(--teal)}
+    .split{display:grid;grid-template-columns:1.2fr .8fr;gap:20px}
+    .publication-list{list-style:none}
+    .publication-list li{padding:15px 0;border-bottom:1px solid var(--line)}
+    .publication-list li:last-child{border:0}
+    .publication-list strong{display:block;margin-bottom:4px}
+    .publication-list a{font-size:.82rem;text-decoration:none;font-weight:600}
+    .contact{background:#eaf1f8;border:1px solid #dbe5ef;border-radius:16px;padding:28px}
+    footer{font-size:.78rem;color:#7a899b;text-align:center;margin-top:36px}
+    #d3-remote-container{width:100%;min-height:330px;margin-top:18px;background:#f8fafc;border-radius:12px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+    #d3-remote-container svg{width:100%;height:auto}
+    @media(max-width:980px){.sidebar{position:relative;width:100%;height:auto;padding:25px 20px}.profile-img{width:92px;height:92px}.nav-menu{display:flex;justify-content:center;flex-wrap:wrap;gap:4px}.nav-menu a{text-align:center;padding:8px}.side-links{margin-top:12px;padding-top:10px}main{margin-left:0;padding:30px 20px 55px}}
+    @media(max-width:680px){.grid,.split{grid-template-columns:1fr}.hero{padding:28px 22px}.dashboard-wrapper{height:300px}.card{padding:20px}h2{font-size:1.55rem}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+  </style>
 </head>
 <body>
+  <nav class="sidebar" aria-label="Navegación principal">
+    <img src="foto-jhon.jpg" alt="Retrato de Jhon Fredy Garavito" class="profile-img">
+    <h1>Jhon Fredy Garavito</h1>
+    <p class="role">BI ANALYST · POWER BI · DATA ANALYSIS</p>
+    <p class="side-copy">Administración pública, gestión económica y análisis territorial aplicados a la inteligencia de negocio.</p>
+    <ul class="nav-menu">
+      <li><a href="#perfil">Perfil</a></li>
+      <li><a href="#competencias">Competencias</a></li>
+      <li><a href="#proyectos">Proyectos de análisis</a></li>
+      <li><a href="#metodo">Enfoque de trabajo</a></li>
+      <li><a href="#investigacion">Investigación</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+    <div class="side-links">
+      <a href="https://www.linkedin.com/in/jhon-garavito/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://github.com/jfgar" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+  </nav>
 
-    <nav class="sidebar">
-        <img src="foto-jhon.jpg" alt="Jhon Fredy Garavito" class="profile-img">
-        <h1>Jhon Fredy Garavito</h1>
-        <p class="description">Administrador Público | Analista de Datos | Especialista en Desarrollo | Investigador</p>
-        <ul class="nav-menu">
-            <li><a href="#about">Sobre Mí</a></li>
-            <li><a href="#colab">Visualizaciones Python</a></li>
-            <li><a href="#d3-live">Analítica D3</a></li>
-            <li><a href="#publicaciones">Investigaciones</a></li>
-            <li><a href="#contacto">Contacto</a></li>
+  <main>
+    <section id="perfil" class="hero">
+      <p class="eyebrow">Business Intelligence · Data Analytics</p>
+      <h2>Convierto datos complejos en información para decidir mejor.</h2>
+      <p>Soy <strong>Administrador Público y Magíster en Desarrollo Territorial</strong>, con experiencia en análisis de información económica, financiera y territorial. Integro pensamiento analítico, conocimiento de gestión y visualización de datos para estructurar problemas, identificar patrones y comunicar hallazgos con claridad.</p>
+      <div class="actions">
+        <a class="btn" href="#proyectos">Ver proyectos</a>
+        <a class="btn secondary" href="https://www.linkedin.com/in/jhon-garavito/" target="_blank" rel="noopener noreferrer">Contactar en LinkedIn</a>
+      </div>
+    </section>
+
+    <section id="competencias">
+      <p class="eyebrow">Herramientas y capacidades</p>
+      <h2>Competencias de análisis y BI</h2>
+      <p class="section-intro">Un perfil orientado a conectar las necesidades del negocio con el tratamiento, análisis y comunicación de datos.</p>
+      <div class="grid">
+        <article class="card feature"><h3>Business Intelligence</h3><p>Diseño de indicadores, análisis de desempeño, seguimiento de resultados y comunicación ejecutiva mediante informes y visualizaciones.</p><div class="skills"><span class="tag">Power BI</span><span class="tag">DAX</span><span class="tag">Modelado de datos</span><span class="tag">KPIs</span></div></article>
+        <article class="card"><h3>Preparación y análisis</h3><p>Organización, transformación y exploración de datos para construir bases consistentes y responder preguntas analíticas.</p><div class="skills"><span class="tag">Excel avanzado</span><span class="tag">Power Query</span><span class="tag">SQL</span><span class="tag">Python</span></div></article>
+        <article class="card"><h3>Visualización y comunicación</h3><p>Representación de tendencias, relaciones y diferencias para facilitar la interpretación de información multidimensional.</p><div class="skills"><span class="tag">Plotly</span><span class="tag">D3.js</span><span class="tag">Visualización de datos</span></div></article>
+        <article class="card"><h3>Conocimiento de negocio</h3><p>Lectura de información en contextos de gestión económica, administración pública, desarrollo y análisis territorial.</p><div class="skills"><span class="tag">Análisis financiero</span><span class="tag">Gestión pública</span><span class="tag">Análisis territorial</span></div></article>
+      </div>
+    </section>
+
+    <section id="proyectos">
+      <p class="eyebrow">Portfolio · Selected projects</p>
+      <h2>Proyectos de análisis de datos</h2>
+      <p class="section-intro">Ejercicios aplicados de exploración, análisis de relaciones, series temporales y visualización. Cada proyecto muestra una forma de abordar datos y comunicar resultados; no se presentan como implementaciones empresariales de Power BI.</p>
+      <div class="grid">
+        <article class="card">
+          <h3>Petróleo Brent: evolución y tendencias</h3>
+          <p>Exploración de la evolución del precio del crudo mediante series temporales y medias móviles. El ejercicio permite observar tendencias y variaciones relevantes para el análisis de mercados.</p>
+          <div class="skills"><span class="tag">Python</span><span class="tag">Series temporales</span><span class="tag">Plotly</span></div>
+          <div class="dashboard-wrapper"><iframe loading="lazy" title="Gráfico de tendencias del petróleo Brent" src="petroleo_grafico.html"></iframe></div>
+          <div class="project-links"><a href="https://colab.research.google.com/drive/1164hU-19gbpmr193bEOFx6-Yvsievml1?usp=sharing" target="_blank" rel="noopener noreferrer">Ver notebook en Colab ↗</a></div>
+        </article>
+        <article class="card">
+          <h3>Brent y dólar: análisis de interdependencia</h3>
+          <p>Estudio exploratorio de la relación entre el precio del petróleo y el índice dólar (DXY), utilizando correlación para examinar el comportamiento conjunto de ambas variables.</p>
+          <div class="skills"><span class="tag">Correlación de Pearson</span><span class="tag">Análisis multivariante</span><span class="tag">Plotly</span></div>
+          <div class="dashboard-wrapper"><iframe loading="lazy" title="Análisis de correlación entre Brent y DXY" src="correlacion_petroleo_dolar.html"></iframe></div>
+        </article>
+        <article class="card">
+          <h3>Matriz de correlación multivariante</h3>
+          <p>Visualización de una matriz de correlaciones para identificar asociaciones entre variables y facilitar una primera lectura de posibles relaciones y riesgos compartidos.</p>
+          <div class="skills"><span class="tag">Matriz de correlación</span><span class="tag">Heatmap</span><span class="tag">Análisis exploratorio</span></div>
+          <div class="dashboard-wrapper"><iframe loading="lazy" title="Mapa de calor de correlaciones" src="matriz_correlacion.html"></iframe></div>
+        </article>
+        <article class="card">
+          <h3>Salud y riqueza: trayectorias globales</h3>
+          <p>Visualización longitudinal basada en datos de Gapminder para explorar la evolución conjunta de indicadores de salud y riqueza entre países.</p>
+          <div class="skills"><span class="tag">Gapminder</span><span class="tag">Análisis longitudinal</span><span class="tag">Visualización</span></div>
+          <div class="dashboard-wrapper"><iframe loading="lazy" title="Visualización longitudinal de salud y riqueza" src="analisis_evolutivo_global.html"></iframe></div>
+        </article>
+        <article class="card">
+          <h3>PIB: evolución y diferencias geográficas</h3>
+          <p>Representación cartográfica animada de la evolución del PIB para observar diferencias espaciales y cambios entre países a lo largo del tiempo.</p>
+          <div class="skills"><span class="tag">Series temporales</span><span class="tag">Plotly Geo</span><span class="tag">Análisis comparativo</span></div>
+          <div class="dashboard-wrapper"><iframe loading="lazy" title="Mapa animado de la evolución del PIB" src="dinamica_global_pib.html"></iframe></div>
+        </article>
+        <article class="card">
+          <h3>Exploración de población mundial con D3.js</h3>
+          <p>Ejercicio de carga y transformación de un conjunto de datos CSV remoto, ordenación de registros y representación de los diez valores más altos. Es una demostración de visualización web y manipulación básica de datos.</p>
+          <div class="skills"><span class="tag">D3.js</span><span class="tag">CSV</span><span class="tag">JavaScript</span></div>
+          <div id="d3-remote-container" role="img" aria-label="Gráfico de barras con los diez países más poblados"><div id="loader">Cargando datos de población…</div></div>
+          <p class="project-meta">Fuente: D3 Graph Gallery · CSV de población mundial.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="metodo">
+      <p class="eyebrow">How I work</p>
+      <h2>Del dato a la decisión</h2>
+      <div class="split">
+        <article class="card"><h3>1. Comprender la pregunta</h3><p>Traducir una necesidad de información en preguntas analíticas, variables e indicadores observables.</p></article>
+        <article class="card"><h3>2. Preparar la información</h3><p>Revisar estructura, calidad y consistencia; transformar los datos y documentar criterios relevantes.</p></article>
+        <article class="card"><h3>3. Analizar y modelar</h3><p>Explorar patrones y relaciones, construir métricas y seleccionar representaciones adecuadas para cada objetivo.</p></article>
+        <article class="card"><h3>4. Comunicar hallazgos</h3><p>Presentar resultados de forma clara, contextualizada y útil para orientar decisiones y nuevas preguntas.</p></article>
+      </div>
+    </section>
+
+    <section id="investigacion">
+      <p class="eyebrow">Research background</p>
+      <h2>Investigación y publicaciones</h2>
+      <p class="section-intro">La experiencia investigadora aporta rigor metodológico, capacidad para trabajar con problemas complejos y una perspectiva crítica sobre los datos y su contexto.</p>
+      <article class="card">
+        <ul class="publication-list">
+          <li><strong>Soberanía sin router: disuasión autodestructiva</strong><a href="https://doi.org/10.1344/ara2026.313.51512" target="_blank" rel="noopener noreferrer">Consultar publicación · DOI 10.1344/ara2026.313.51512 ↗</a></li>
+          <li><strong>Tensiones entre campesinos y empresarios: Amazonía 2011–2021</strong><a href="https://doi.org/10.1344/ara2023.285.41299" target="_blank" rel="noopener noreferrer">Consultar publicación · DOI 10.1344/ara2023.285.41299 ↗</a></li>
+          <li><strong>Policarpa Salavarrieta y la Central Nacional Provivienda, Bogotá</strong><a href="https://doi.org/10.1344/ara2022.273.39776" target="_blank" rel="noopener noreferrer">Consultar publicación · DOI 10.1344/ara2022.273.39776 ↗</a></li>
         </ul>
-    </nav>
+      </article>
+    </section>
 
-    <main class="main-content">
+    <section id="contacto">
+      <div class="contact">
+        <p class="eyebrow">Contact</p>
+        <h2>Hablemos de datos y decisiones.</h2>
+        <p>Interesado en oportunidades de BI Analyst y Power BI Analyst en España y en modalidades remotas internacionales.</p>
+        <div class="actions"><a class="btn" href="https://www.linkedin.com/in/jhon-garavito/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a class="btn" href="mailto:JhonGaravito@esap.edu.co">Enviar un correo</a></div>
+      </div>
+    </section>
+    <footer>© <span id="year"></span> Jhon Fredy Garavito · BI Analyst & Data Analytics</footer>
+  </main>
 
-        <section id="about">
-            <div class="project-card" style="border-top: 4px solid var(--accent-color);">
-                <h2>Perfil Profesional</h2>
-                <p style="font-size: 1.1em; line-height: 1.7; color: #444;">Administrador Público, Magíster en Desarrollo Territorial e Investigador especializado en análisis cuantitativo avanzado. Experto en la síntesis de datos multidimensionales para la resolución de problemas financieros y territoriales.</p>
-                <div style="margin-top: 25px;">
-                    <span class="tag">SQL</span> <span class="tag">Python</span> <span class="tag">Análisis Territorial</span> <span class="tag">Gestión Pública</span>
-                </div>
-            </div>
-        </section>
-      
-        <section id="colab">
-            <h2>Ciencia de Datos Aplicada</h2>
-            
-            <div class="project-card">
-                <h3>Tendencias del Petróleo Brent</h3>
-                <p>Análisis en tiempo real con medias móviles para detección de señales de mercado.</p>
-                <div class="dashboard-wrapper">
-                    <iframe src="petroleo_grafico.html" frameborder="0"></iframe>
-                </div>
-                <div style="margin-top: 20px;">
-                    <a href="https://colab.research.google.com/drive/1164hU-19gbpmr193bEOFx6-Yvsievml1?usp=sharing" target="_blank" class="btn">🚀 Abrir Colab</a>
-                </div>
-            </div>
-
-            <div class="project-card" style="border-left: 5px solid #2980b9;">
-                <h3>Interdependencia: Petróleo Brent vs. Dólar (DXY)</h3>
-                <p>Estudio de la relación inversa entre el valor del dólar y el precio de los commodities. Fundamental para proyección de ingresos fiscales.</p>
-                <div class="dashboard-wrapper">
-                    <iframe src="correlacion_petroleo_dolar.html" frameborder="0"></iframe>
-                </div>
-                <div style="margin-top: 15px;">
-                    <span class="tag" style="background: #2980b9; color: white;">Correlación de Pearson</span>
-                    <span class="tag">Análisis Multivariante</span>
-                </div>
-            </div>
-
-            <div class="project-card" style="border-left: 5px solid #8e44ad;">
-                <h3>Matriz de Correlación Multivariante</h3>
-                <p>Este mapa de calor identifica sinergias y riesgos compartidos entre activos clave para la mitigación de choques externos.</p>
-                <div class="dashboard-wrapper">
-                    <iframe src="matriz_correlacion.html" frameborder="0"></iframe>
-                </div>
-                <div style="margin-top: 15px;">
-                    <span class="tag" style="background: #8e44ad; color: white;">Heatmap Analysis</span>
-                    <span class="tag">Risk Management</span>
-                </div>
-            </div>
-
-            <div class="project-card" style="border-left: 5px solid #c0392b;">
-                <h3>Salud vs. Riqueza: Trayectorias Globales</h3>
-                <p>Visualización pentadimensional basada en Gapminder para observar trayectorias de convergencia de las naciones.</p>
-                <div class="dashboard-wrapper">
-                    <iframe src="analisis_evolutivo_global.html" frameborder="0"></iframe>
-                </div>
-                <div style="margin-top: 20px;">
-                    <span class="tag" style="background: #c0392b; color: white;">Análisis Longitudinal</span>
-                    <span class="tag">Gapminder</span>
-                </div>
-            </div>
-
-            <div class="project-card" style="border-left: 5px solid var(--primary-color);">
-                <h3>Evolución Transversal del PIB</h3>
-                <p>Análisis cartográfico animado para identificar ciclos de crecimiento y disparidades geográficas globales.</p>
-                <div class="dashboard-wrapper">
-                    <iframe src="dinamica_global_pib.html" frameborder="0"></iframe>
-                </div>
-                <div style="margin-top: 20px;">
-                    <span class="tag">Series de Tiempo</span> <span class="tag">Plotly Geo</span>
-                </div>
-            </div>
-        </section>
-
-        <section id="d3-live">
-            <div class="project-card">
-                <span style="text-transform: uppercase; font-size: 0.7rem; letter-spacing: 2px; color: #27ae60; font-weight: bold;">Data Engineering</span>
-                <h3 style="margin-top: 10px;">Visualización D3.js Dinámica</h3>
-                <p>Análisis que consume datos remotos vía API, técnica aplicable a flujos de datos gubernamentales en tiempo real.</p>
-                <div id="d3-remote-container" style="width: 100%; min-height: 400px; margin-top: 20px; background: rgba(255,255,255,0.2); border-radius: 15px; display: flex; align-items: center; justify-content: center;">
-                    <div id="loader">Sincronizando con repositorio de datos...</div>
-                </div>
-            </div>
-        </section>      
-
-        <section id="publicaciones">
-            <h2>Investigaciones Indexadas</h2>
-            <div class="project-card">
-                <ul style="list-style: none;">
-                    <li style="margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid rgba(0,0,0,0.05);">
-                        <strong style="display:block; margin-bottom: 5px;">Soberanía sin router: disuasión autodestructiva</strong>
-                        <a href="https://doi.org/10.1344/ara2026.313.51512" target="_blank" style="text-decoration: none;">
-                            <span class="doi-text">DOI: 10.1344/ara2026.313.51512 🔗</span>
-                        </a>
-                    </li>
-                    <li style="margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid rgba(0,0,0,0.05);">
-                        <strong style="display:block; margin-bottom: 5px;">Tensiones entre campesinos y empresarios: Amazonía 2011-2021</strong>
-                        <a href="https://doi.org/10.1344/ara2023.285.41299" target="_blank" style="text-decoration: none;">
-                            <span class="doi-text">DOI: 10.1344/ara2023.285.41299 🔗</span>
-                        </a>
-                    </li>
-                    <li style="margin-bottom: 20px; padding-bottom: 15px;">
-                        <strong style="display:block; margin-bottom: 5px;">Policarpa Salavarrieta y la Central Nacional Provivienda, Bogotá</strong>
-                        <a href="https://doi.org/10.1344/ara2022.273.39776" target="_blank" style="text-decoration: none;">
-                            <span class="doi-text">DOI: 10.1344/ara2022.273.39776 🔗</span>
-                        </a>
-                    </li>
-                </ul>
-            </div>
-        </section>
-
-        <section id="contacto">
-            <div class="project-card" style="text-align: center; background: rgba(44, 62, 80, 0.05);">
-                <h3>¿Hablamos?</h3>
-                <p>Disponible para Análisis de Datos, Consultoría e Investigación Aplicada.</p>
-                <p style="margin: 20px 0;"><strong>📧</strong> JhonGaravito@esap.edu.co</p>
-                <a href="https://www.linkedin.com/in/jhon-garavito/" target="_blank" class="btn">LinkedIn Perfil</a>
-            </div>
-        </section>
-    </main>
-
-<script>
-    const tooltip = d3.select("body").append("div").attr("class", "d3-tooltip");
-
-    async function drawRemoteChart() {
-        const url = "https://raw.githubusercontent.com/holtzy/D3-graph-gallery/master/DATA/world_population.csv";
-        try {
-            const data = await d3.csv(url);
-            d3.select("#loader").remove();
-            const cleanData = data.sort((a,b) => b.pop - a.pop).slice(0,10).map(d => ({name: d.name, value: +d.pop}));
-            
-            const width = 800, height = 400, margin = {top: 20, right: 60, bottom: 60, left: 120};
-            d3.select("#d3-remote-container").html("");
-            const svg = d3.select("#d3-remote-container").append("svg")
-                .attr("viewBox", `0 0 ${width} ${height}`)
-                .append("g").attr("transform", `translate(${margin.left},${margin.top})`);
-
-            const x = d3.scaleLinear().domain([0, d3.max(cleanData, d => d.value)]).range([0, width - margin.left - margin.right]);
-            const y = d3.scaleBand().range([0, height - margin.top - margin.bottom]).domain(cleanData.map(d => d.name)).padding(.2);
-
-            svg.append("g").attr("transform", `translate(0,${height - margin.top - margin.bottom})`)
-                .call(d3.axisBottom(x).ticks(5).tickFormat(d3.format(".2s"))).style("color", "#7f8c8d");
-            svg.append("g").call(d3.axisLeft(y)).style("color", "#2c3e50");
-
-            svg.selectAll("rect").data(cleanData).join("rect")
-                .attr("x", x(0)).attr("y", d => y(d.name)).attr("width", 0).attr("height", y.bandwidth())
-                .attr("fill", "var(--accent-color)").attr("rx", 6).style("cursor", "pointer")
-                .on("mouseover", function(event, d) {
-                    d3.select(this).transition().duration(200).attr("fill", "#219150");
-                    tooltip.style("opacity", 1).html(`<strong>${d.name}</strong><br/>${d3.format(",")(d.value)} hab.`);
-                })
-                .on("mousemove", (event) => tooltip.style("left", (event.pageX + 15) + "px").style("top", (event.pageY - 28) + "px"))
-                .on("mouseleave", function() {
-                    d3.select(this).transition().duration(200).attr("fill", "var(--accent-color)");
-                    tooltip.style("opacity", 0);
-                })
-                .transition().duration(1200).attr("width", d => x(d.value)).delay((d,i) => i*100);
-
-            svg.selectAll(".label").data(cleanData).join("text")
-                .attr("x", d => x(d.value) + 5).attr("y", d => y(d.name) + y.bandwidth()/2 + 5)
-                .text(d => d3.format(".2s")(d.value)).style("font-size", "10px").style("fill", "#7f8c8d");
-        } catch (e) { d3.select("#d3-remote-container").html("Error al cargar datos."); }
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    async function drawRemoteChart(){
+      const container=d3.select("#d3-remote-container");
+      try{
+        const data=await d3.csv("https://raw.githubusercontent.com/holtzy/D3-graph-gallery/master/DATA/world_population.csv");
+        const clean=data.map(d=>({name:d.name,value:+d.pop})).filter(d=>d.name&&Number.isFinite(d.value)).sort((a,b)=>b.value-a.value).slice(0,10);
+        if(!clean.length) throw new Error("No hay registros válidos");
+        const width=760,height=390,margin={top:18,right:65,bottom:45,left:145};
+        container.html("");
+        const svg=container.append("svg").attr("viewBox",`0 0 ${width} ${height}`).attr("role","img").attr("aria-label","Diez países con mayor población");
+        const plot=svg.append("g").attr("transform",`translate(${margin.left},${margin.top})`);
+        const x=d3.scaleLinear().domain([0,d3.max(clean,d=>d.value)]).nice().range([0,width-margin.left-margin.right]);
+        const y=d3.scaleBand().domain(clean.map(d=>d.name)).range([0,height-margin.top-margin.bottom]).padding(.2);
+        plot.append("g").attr("transform",`translate(0,${height-margin.top-margin.bottom})`).call(d3.axisBottom(x).ticks(5).tickFormat(d3.format(".2s")));
+        plot.append("g").call(d3.axisLeft(y));
+        plot.selectAll("rect").data(clean).join("rect").attr("x",0).attr("y",d=>y(d.name)).attr("width",d=>x(d.value)).attr("height",y.bandwidth()).attr("rx",4).attr("fill","#11a6a0");
+      }catch(error){container.text("No ha sido posible cargar el conjunto de datos externo. La visualización requiere conexión con la fuente CSV.");}
     }
-    drawRemoteChart();
-</script>
+    window.addEventListener("DOMContentLoaded", () => { if(window.d3) drawRemoteChart(); });
+  </script>
 </body>
 </html>
