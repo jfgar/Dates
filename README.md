@@ -21,14 +21,13 @@ Administrador Público y Magíster en Desarrollo Territorial, con enfoque en an�
 
 ## Proyectos
 
-1. Tendencias del petróleo Brent.
-2. Interdependencia entre Brent y dólar (DXY).
-3. Matriz de correlación multivariante.
-4. Trayectorias globales de salud y riqueza (Gapminder).
-5. Evolución transversal del PIB.
-6. Exploración de población mundial con D3.js.
+El portafolio se está reorganizando alrededor de tres casos de estudio completos:
 
-Los proyectos se encuentran en desarrollo como casos de estudio. La documentación de cada uno debe incorporar, cuando esté disponible, pregunta de negocio, origen y periodo de los datos, proceso de transformación, decisiones analíticas, resultados, limitaciones y código reproducible.
+1. **Global Development & Wellbeing Analytics** — integración y análisis de indicadores socioeconómicos globales de Gapminder (Systema Globalis + Fast Track), con el conjunto clásico como referencia de validación.
+2. **Public Budget Execution & Financial Performance** — análisis de ejecución presupuestaria con datos abiertos de la Generalitat de Catalunya, sujeto a auditoría del esquema y cobertura.
+3. **Business Performance Analytics** — caso de análisis de rendimiento empresarial con datos abiertos o sintéticos claramente identificados.
+
+Los proyectos anteriores de petróleo, correlación, PIB y población siguen siendo ejercicios exploratorios de apoyo. No deben interpretarse como casos empresariales completos ni como implementaciones productivas de Power BI.
 
 ## Publicaciones
 
@@ -42,10 +41,11 @@ Es un sitio estático. Puede abrirse `index.html` en un navegador o publicarse c
 
 ## Próximas mejoras
 
-- Incorporar un caso de estudio completo de Power BI con modelo dimensional, medidas DAX y capturas del dashboard.
+- Construir el inventario de indicadores de Gapminder Systema Globalis y Fast Track.
+- Validar la integración de los indicadores clásicos con el subconjunto de referencia 1952–2007.
+- Desarrollar el modelo dimensional, las consultas Power Query y las medidas DAX del primer caso.
 - Añadir un CV descargable validado y actualizado.
-- Documentar el proceso de limpieza, modelado y análisis de los proyectos existentes.
-- Optimizar la carga de las visualizaciones Plotly y comprobar el rendimiento en móvil.
+- Optimizar las visualizaciones existentes y comprobar su rendimiento en móvil.
 
 ---
 © Jhon Fredy Garavito
