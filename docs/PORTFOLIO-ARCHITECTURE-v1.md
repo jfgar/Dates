@@ -1,8 +1,8 @@
 # DATES — Portfolio Architecture v1.0
 
 **Status:** Proposed architecture for review  
-**Branch:** `docs/portfolio-architecture-v1`  
-**Base:** `feature/bi-powerbi-positioning`  
+**Branch:** `feature/gapminder-global-development-analytics`  
+**Base:** `docs/portfolio-architecture-v1`  
 **Production status:** Not published; this document does not modify `main`.
 
 ## 1. Purpose
@@ -88,20 +88,19 @@ Dates/
 │   └── documents/
 ├── projects/
 │   ├── index.html
-│   ├── 01-financial-budget-control/
-│   │   ├── index.html
+│   ├── 01-global-development-analytics/
 │   │   ├── README.md
 │   │   ├── data/
 │   │   ├── data-dictionary/
-│   │   ├── model/
 │   │   ├── power-query/
+│   │   ├── model/
 │   │   ├── dax/
 │   │   ├── web-demo/
 │   │   ├── evidence/
 │   │   └── validation/
-│   ├── 02-business-performance/
+│   ├── 02-public-budget-execution/
 │   │   └── ...
-│   └── 03-territorial-intelligence/
+│   └── 03-business-performance/
 │       └── ...
 ├── research/
 │   └── index.html
@@ -109,13 +108,13 @@ Dates/
 │   └── index.html
 ├── docs/
 │   ├── PORTFOLIO-ARCHITECTURE-v1.md
+│   ├── data-sources/
 │   └── standards/
 ├── README.md
 └── LICENSE
 ```
 
-Existing root-level project artefacts and HTML visualisations should remain in place until their role, dependencies and links have been audited. Any later migration must preserve working URLs or provide redirects/compatibility links where feasible.
-
+Existing root-level project artefacts and HTML visualisations should remain in place until their role, dependencies and links have been audited. Any later migration must preserve working URLs or provide redirects/compatibility links where feasible. The existing financial prototype branch is not deleted or silently renumbered; the structure above represents the revised target portfolio order.
 ## 6. Technical delivery model
 
 ### Public experience
@@ -140,31 +139,43 @@ The web demo is a separate implementation. It must not be described as a publish
 
 ## 7. Project portfolio strategy
 
-Prioritise three complete case studies rather than many shallow examples:
+Prioritise three complete case studies rather than many shallow examples. The order reflects the current development decision and does not imply that any case study is already complete.
 
-### 01 — Financial Planning & Budget Control
-**Purpose:** demonstrate financial BI, budget execution, dimensional modelling, DAX, forecasting and scenario analysis.
+### 01 — Global Development & Wellbeing Analytics
 
-Required proof:
-- Synthetic EUR data with explicit as-of date and documented grain.
-- Star schema and validated relationships.
-- Measures with tested filter behaviour.
-- Forecast assumptions and scenario controls.
-- Executive and diagnostic views.
-- Browser demo, PBIX, PDF and technical documentation.
+**Purpose:** demonstrate end-to-end BI through the integration of global socioeconomic, demographic, health, education, technology and environmental indicators.
 
-### 02 — Business Performance Analytics
+**Data ecosystem:** Gapminder's Systema Globalis and Fast Track repositories. They must be treated as complementary sources, not assumed to be one flat table. Several classic indicators (including GDP per capita, life expectancy, population and fertility) have been moved from Systema Globalis to Fast Track. The classic Gapminder dataset (142 countries, 1952–2007) remains a reference subset for validation and comparison, not the limit of the project.
+
+**Initial analytical scope:** begin with country-year indicators that can be harmonised reliably. Candidate themes include GDP per capita (PPP), life expectancy, population, fertility, child mortality, CO₂ emissions, internet access and education. Exact indicator identifiers, definitions, units, source attribution, coverage and update status must be verified in the source catalog before inclusion; this list is provisional, not a claim that every series is currently available or comparable.
+
+**Technical approach:** inspect the DDFcsv structure; ingest concepts, geographic entities and datapoints; build a controlled Power Query ingestion process; standardise eligible country-year observations into a documented analytical fact table; and retain source/version metadata. Do not flatten observations with additional dimensions into the same grain without an explicit modelling decision.
+
+**Required proof:**
+- Source inventory with indicator IDs, definitions, units, original sources, coverage and retrieval/version dates.
+- Explicit separation of Systema Globalis and Fast Track inputs, including duplicate/overlap handling.
+- Country, year and indicator dimensions with documented keys and relationships.
+- Reproducible Power Query transformations and data-quality checks.
+- DAX measures for temporal change, comparisons, rankings and indicator relationships.
+- Validation against the classic Gapminder subset where indicator definitions and periods align.
+- Browser demo, PBIX, model documentation and reproducibility instructions.
+- A concise Data Sources & Limitations note: Gapminder harmonises information from multiple sources and may include estimates; coverage, methods and update frequency vary, so findings should be interpreted with appropriate caution.
+
+### 02 — Public Budget Execution & Financial Performance
+
+**Purpose:** demonstrate financial BI, public budget execution, dimensional modelling, DAX and analysis of deviations.
+
+**Preferred source under evaluation:** a monthly open-data dataset from the Generalitat de Catalunya. The source schema, grain, API stability, historical coverage and licence must be inspected before the model is fixed. Keep observed official execution values separate from analytical estimates or forecasts.
+
+**Required proof:** source and field audit; reproducible refresh; star schema; validated measures; transparent forecast assumptions; browser demo; PBIX and technical documentation.
+
+### 03 — Business Performance Analytics
+
 **Purpose:** demonstrate business-oriented KPI design, dimensional modelling, performance analysis and clear communication.
 
-The business domain, dataset and decision question must be selected and documented before implementation. Do not invent a real client or claim operational deployment.
-
-### 03 — Territorial & Socioeconomic Intelligence
-**Purpose:** demonstrate spatial and socioeconomic analysis, geographic comparison and the ability to connect quantitative indicators to territorial context.
-
-Use transparent sources, explain geographic and temporal comparability, and distinguish descriptive association from causal claims.
+The business domain, dataset and decision question must be selected and documented before implementation. Prefer openly licensed or clearly synthetic data. Do not invent a real client or claim operational deployment.
 
 Existing Python/Plotly/D3 exercises can remain as supporting work or be upgraded into case studies only when they meet the same evidence standard. They should not be represented as completed Power BI implementations.
-
 ## 8. Quality gates
 
 A project is not featured as a flagship case study until it passes all applicable checks:
@@ -202,11 +213,12 @@ Based on the current `feature/bi-powerbi-positioning` branch:
 
 ### Decisions for the next implementation phase
 
-1. Approve this information architecture before changing the homepage.
-2. Audit existing asset paths, embedded HTML, external dependencies and mobile behaviour.
-3. Correct and validate the financial project's dataset documentation and DAX before building the web demo.
-4. Build one complete case study end-to-end before starting projects 02 and 03.
-5. Only then implement the homepage and project navigation against the validated case-study content.
+1. Complete the Gapminder ecosystem source inventory, beginning with Systema Globalis and Fast Track.
+2. Verify exact indicator identifiers, definitions, units, sources, country coverage, time coverage and update status; resolve overlaps before loading data.
+3. Build and validate one country-year ingestion path in Power Query, then compare eligible core indicators with the classic 1952–2007 reference subset.
+4. Only after the first data model is validated, implement DAX measures and the browser demonstration.
+5. Keep the public-budget project as the second flagship case; inspect the Generalitat dataset before reusing or adapting the earlier synthetic financial prototype.
+6. Implement the homepage and project navigation against validated case-study content, not against unfinished project claims.
 
 ## 11. Definition of done for portfolio v1
 
