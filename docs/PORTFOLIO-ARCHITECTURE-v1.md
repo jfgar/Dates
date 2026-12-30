@@ -3,11 +3,11 @@
 **Status:** Consolidated baseline  
 **Branch:** `main`  
 **Consolidated:** 2026-12-30  
-**Purpose:** Defines the target architecture and quality standards for the BI Analyst portfolio. Inclusion in `main` records the approved working baseline; it does not certify that the projects or website have passed release validation.
+**Purpose:** Defines the target architecture and quality standards for a cross-sector Data Analytics and Business Intelligence portfolio. Inclusion in `main` records the approved working baseline; it does not certify that the projects or website have passed release validation.
 
 ## 1. Purpose
 
-DATES is a professional portfolio for BI Analyst / Power BI Analyst opportunities in Spain and remote international markets. Its primary audience is a recruiter or hiring manager who needs to understand, quickly and credibly:
+DATES is a professional portfolio for Data Analyst, BI Analyst and broader analytics opportunities in Spain, Europe and remote international markets. It is organised around transferable analytical capabilities rather than a single industry or functional domain. Its primary audience is a recruiter or hiring manager who needs to understand, quickly and credibly:
 
 1. What analytical problems the candidate can address.
 2. How the candidate structures, prepares, models and analyses data.
@@ -32,7 +32,7 @@ The portfolio must not depend on the visitor having a Power BI licence, account,
 
 ### Homepage (first 30–60 seconds)
 The visitor should see:
-- A clear professional headline and target role.
+- A clear professional headline and target role family (Data Analyst / BI Analyst / Analytics), suitable for Spain, Europe and international remote opportunities.
 - A concise, factual profile and domain strengths.
 - Two or three selected case studies, each with a concrete question and outcome.
 - Links to CV, LinkedIn, contact and technical evidence.
@@ -139,7 +139,9 @@ The web demo is a separate implementation. It must not be described as a publish
 
 ## 7. Project portfolio strategy
 
-Prioritise three complete case studies rather than many shallow examples. The order reflects the current development decision and does not imply that any case study is already complete.
+Prioritise three complete case studies rather than many shallow examples. Organise them by transferable analytical capability, not by professional background or a single sector. Public administration, economics and territorial analysis are valuable application domains, but they must not define the limits of the candidate's market positioning. The order reflects the current development decision and does not imply that any case study is already complete.
+
+The portfolio should demonstrate a coherent analytical workflow: understand a decision problem; acquire, integrate and validate data; model it; analyse performance, patterns or scenarios; communicate findings; and document limitations. Each case study should make clear which capabilities it evidences and which sector provides its context.
 
 ### 01 — Global Development & Wellbeing Analytics
 
@@ -163,15 +165,15 @@ Prioritise three complete case studies rather than many shallow examples. The or
 
 ### 02 — Public Budget Execution & Financial Performance
 
-**Purpose:** demonstrate financial BI, public budget execution, dimensional modelling, DAX and analysis of deviations.
+**Purpose:** demonstrate transferable capabilities in data integration, dimensional modelling, KPI design, performance analysis and variance interpretation, using public-budget execution as one applied domain. This case must not imply that the portfolio is limited to finance or public administration.
 
 **Preferred source under evaluation:** a monthly open-data dataset from the Generalitat de Catalunya. The source schema, grain, API stability, historical coverage and licence must be inspected before the model is fixed. Keep observed official execution values separate from analytical estimates or forecasts.
 
 **Required proof:** source and field audit; reproducible refresh; star schema; validated measures; transparent forecast assumptions; browser demo; PBIX and technical documentation.
 
-### 03 — Business Performance Analytics
+### 03 — Business & Operational Performance Analytics
 
-**Purpose:** demonstrate business-oriented KPI design, dimensional modelling, performance analysis and clear communication.
+**Purpose:** demonstrate cross-sector business and operational analysis through KPI design, dimensional modelling, segmentation, trend analysis and decision communication. The case should use a concrete decision question and verifiable open or clearly synthetic data; it should not assume a particular industry before the dataset and question are selected.
 
 The business domain, dataset and decision question must be selected and documented before implementation. Prefer openly licensed or clearly synthetic data. Do not invent a real client or claim operational deployment.
 
@@ -196,6 +198,9 @@ A project is not featured as a flagship case study until it passes all applicabl
 ## 9. Content and credibility rules
 
 - Distinguish professional employment experience from self-directed portfolio projects.
+- Present public-sector, financial and territorial knowledge as differentiating application domains, not as restrictions on the roles or industries targeted.
+- Do not claim cross-sector experience from a portfolio case alone; describe transferable methods and distinguish them from professional employment experience.
+- For international remote roles, state language proficiency accurately and check country-of-hire, time-zone, payroll and contractual eligibility for each vacancy.
 - Label synthetic data prominently in the project and in the demo.
 - Do not claim business impact, savings, adoption or deployment unless evidenced.
 - Do not claim SQL, Power BI or other tool proficiency beyond what the portfolio demonstrates.
@@ -218,7 +223,10 @@ Based on the current `feature/bi-powerbi-positioning` branch:
 3. Build and validate one country-year ingestion path in Power Query, then compare eligible core indicators with the classic 1952–2007 reference subset.
 4. Only after the first data model is validated, implement DAX measures and the browser demonstration.
 5. Keep the public-budget project as the second flagship case; inspect the Generalitat dataset before reusing or adapting the earlier synthetic financial prototype.
-6. Implement the homepage and project navigation against validated case-study content, not against unfinished project claims.
+6. Keep the public-budget project as an applied domain case; inspect the Generalitat dataset before reusing or adapting the earlier synthetic financial prototype.
+7. Design the third case around a broadly transferable business or operational decision, with explicit data provenance and a documented analytical workflow.
+8. Prepare the public profile and CV for Spain, Europe and international remote roles without implying universal geographic eligibility or unverified language proficiency.
+9. Implement the homepage and project navigation against validated case-study content, not against unfinished project claims.
 
 ## 11. Definition of done for portfolio v1
 
