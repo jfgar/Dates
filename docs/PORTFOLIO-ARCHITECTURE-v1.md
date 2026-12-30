@@ -1,9 +1,9 @@
 # DATES — Portfolio Architecture v1.0
 
-**Status:** Proposed architecture for review  
-**Branch:** `feature/gapminder-global-development-analytics`  
-**Base:** `docs/portfolio-architecture-v1`  
-**Production status:** Not published; this document does not modify `main`.
+**Status:** Consolidated baseline  
+**Branch:** `main`  
+**Consolidated:** 2026-12-30  
+**Purpose:** Defines the target architecture and quality standards for the BI Analyst portfolio. Inclusion in `main` records the approved working baseline; it does not certify that the projects or website have passed release validation.
 
 ## 1. Purpose
 
