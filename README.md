@@ -1,6 +1,6 @@
 # Jhon Fredy Garavito | BI Analyst & Power BI
 
-Portfolio profesional orientado a oportunidades de **BI Analyst** y **Power BI Analyst** en España y remoto internacional.
+Portfolio profesional **BI Analyst** y **Power BI Analyst**
 
 🌐 **Portfolio:** https://jfgar.github.io/Dates/  
 💼 **LinkedIn:** https://www.linkedin.com/in/jhon-garavito/  
